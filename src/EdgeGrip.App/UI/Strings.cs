@@ -1,0 +1,267 @@
+using System.Collections.Frozen;
+using System.Globalization;
+using EdgeGrip.Core;
+
+namespace EdgeGrip.App.UI;
+
+internal enum TextId
+{
+    Settings,
+    Upgrade,
+    CopyDiagnostics,
+    DiagnosticsCopied,
+    ClipboardBusy,
+    SettingsAdmin,
+    Language,
+    LanguageAuto,
+    LanguageEnglish,
+    LanguageChinese,
+    HandlesTab,
+    ShortcutsTab,
+    ListsTab,
+    Reset,
+    SavedAutomatically,
+    Close,
+    DisplayMode,
+    SmartHover,
+    PersistentCorners,
+    SmartHoverOption,
+    PersistentCornersOption,
+    OutwardHalo,
+    ExitCushion,
+    EdgeBrake,
+    EnableEdgeBrake,
+    BrakeStrength,
+    HandleOpacity,
+    AmbientOpacity,
+    LaunchAtStartup,
+    ResizeShortcut,
+    MoveShortcut,
+    ModifierKey,
+    AltOption,
+    WinOption,
+    CtrlAltOption,
+    BackButtonOption,
+    ForwardButtonOption,
+    RaiseWindow,
+    GuideTitle,
+    GuideBasic,
+    GuidePro,
+    GuideLite,
+    Blocklist,
+    Allowlist,
+    BlocklistExample,
+    AllowlistExample,
+    Add,
+    AddForeground,
+    RemoveSelected,
+    NoForeground,
+    Pause,
+    Resume,
+    StatusPaused,
+    StatusActive,
+    AdminSuffix,
+    OpenSettings,
+    CurrentAdmin,
+    RestartAdmin,
+    AutostartFailed,
+    Exit,
+    AlreadyBlocked,
+    BlockForeground,
+    NoAppToBlock,
+    AddedToBlocklist,
+    ProResizeShortcut,
+    ProMoveShortcut,
+    FirstRunTitle,
+    FirstRunTip,
+    FirstRunTipPro,
+    EditionLite,
+    EditionPro,
+}
+
+internal static class Strings
+{
+    internal const string Product = "EdgeGrip";
+    internal const string ProUpgradeUrl = "https://ccx123.com/edgegrip/";
+    internal static void OpenUpgrade()
+    {
+        try { using var browser = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(ProUpgradeUrl) { UseShellExecute = true }); }
+        catch (System.ComponentModel.Win32Exception) { System.Windows.Forms.MessageBox.Show(ProUpgradeUrl, Product); }
+    }
+
+    internal const string PauseHotkey = "Ctrl+Alt+Shift+E";
+
+    internal static readonly FrozenDictionary<TextId, string> En = new Dictionary<TextId, string>
+    {
+        [TextId.Upgrade] = "Upgrade to Pro…",
+        [TextId.CopyDiagnostics] = "Copy diagnostics",
+        [TextId.DiagnosticsCopied] = "Diagnostics copied.",
+        [TextId.ClipboardBusy] = "Clipboard unavailable. Try again.",
+        [TextId.Settings] = "EdgeGrip Settings",
+        [TextId.SettingsAdmin] = "EdgeGrip Settings (Administrator)",
+        [TextId.Language] = "Language",
+        [TextId.LanguageAuto] = "System default",
+        [TextId.LanguageEnglish] = "English",
+        [TextId.LanguageChinese] = "简体中文",
+        [TextId.HandlesTab] = "Handles and Feel",
+        [TextId.ShortcutsTab] = "Shortcuts",
+        [TextId.ListsTab] = "App Rules",
+        [TextId.Reset] = "Reset Defaults",
+        [TextId.SavedAutomatically] = "Changes apply and save automatically.",
+        [TextId.Close] = "Close",
+        [TextId.DisplayMode] = "Display mode",
+        [TextId.SmartHover] = "Smart hover",
+        [TextId.PersistentCorners] = "Always show corners",
+        [TextId.SmartHoverOption] = "Smart hover (show near edges and corners)",
+        [TextId.PersistentCornersOption] = "Always show faint corner grips",
+        [TextId.OutwardHalo] = "Outward grip width",
+        [TextId.ExitCushion] = "Anti-jitter range",
+        [TextId.EdgeBrake] = "Edge slowdown",
+        [TextId.EnableEdgeBrake] = "Slow the pointer near edges except during fast swipes",
+        [TextId.BrakeStrength] = "Edge slowdown strength",
+        [TextId.HandleOpacity] = "Grip opacity",
+        [TextId.AmbientOpacity] = "Corner grip opacity",
+        [TextId.LaunchAtStartup] = "Start EdgeGrip with Windows",
+        [TextId.ResizeShortcut] = "Shortcut to resize from anywhere",
+        [TextId.MoveShortcut] = "Shortcut to move with left drag",
+        [TextId.ModifierKey] = "Modifier key",
+        [TextId.AltOption] = "Alt (recommended)",
+        [TextId.WinOption] = "Windows key",
+        [TextId.CtrlAltOption] = "Ctrl + Alt",
+        [TextId.BackButtonOption] = "Mouse side button 1 (Back)",
+        [TextId.ForwardButtonOption] = "Mouse side button 2 (Forward)",
+        [TextId.RaiseWindow] = "Bring background windows forward when using a shortcut",
+        [TextId.GuideTitle] = "How to use EdgeGrip",
+        [TextId.GuideBasic] = "Drag just outside a resizable window edge or corner. Press {0} to pause or resume. Press Esc during a drag to cancel it.",
+        [TextId.GuidePro] = "With a keyboard modifier held, right-drag to resize or left-drag to move. With a selected mouse side button, hold and drag to resize, or hold it while left-dragging to move. A short click is passed through.",
+        [TextId.GuideLite] = "EdgeGrip Pro adds Alt + right-drag to resize and Alt + left-drag to move from anywhere inside a window.",
+        [TextId.Blocklist] = "Blocked apps",
+        [TextId.Allowlist] = "Always allow",
+        [TextId.BlocklistExample] = "e.g. mstsc.exe",
+        [TextId.AllowlistExample] = "e.g. Discord.exe",
+        [TextId.Add] = "Add",
+        [TextId.AddForeground] = "Add foreground app",
+        [TextId.RemoveSelected] = "Remove selected",
+        [TextId.NoForeground] = "No other app window was detected. Enter a process name such as chrome.exe, or switch to the target window and use EdgeGrip’s tray menu.",
+        [TextId.Pause] = "Pause EdgeGrip",
+        [TextId.Resume] = "Resume EdgeGrip",
+        [TextId.StatusPaused] = "Paused",
+        [TextId.StatusActive] = "Running",
+        [TextId.AdminSuffix] = " (Administrator)",
+        [TextId.OpenSettings] = "Open Settings…",
+        [TextId.CurrentAdmin] = "Running as administrator",
+        [TextId.RestartAdmin] = "Restart as administrator",
+        [TextId.AutostartFailed] = "Could not change the Windows startup setting. Check your account permissions and try again.",
+        [TextId.Exit] = "Exit",
+        [TextId.AlreadyBlocked] = "Foreground app already blocked ({0})",
+        [TextId.BlockForeground] = "Block foreground app ({0})",
+        [TextId.NoAppToBlock] = "Block foreground app (none available)",
+        [TextId.AddedToBlocklist] = "Blocked {0}.",
+        [TextId.ProResizeShortcut] = "Resize shortcut (Pro)",
+        [TextId.ProMoveShortcut] = "Move shortcut (Pro)",
+        [TextId.FirstRunTitle] = "Welcome to {0}",
+        [TextId.FirstRunTip] = "Find EdgeGrip by the taskbar clock or under the ^ arrow. {0} pauses or resumes. Drag just outside a window edge to resize.",
+        [TextId.FirstRunTipPro] = " Alt + right-drag resizes; Alt + left-drag moves.",
+        [TextId.EditionLite] = "EdgeGrip Lite",
+        [TextId.EditionPro] = "EdgeGrip Pro",
+    }.ToFrozenDictionary();
+
+    internal static readonly FrozenDictionary<TextId, string> Zh = new Dictionary<TextId, string>
+    {
+        [TextId.Upgrade] = "升级到 Pro…",
+        [TextId.CopyDiagnostics] = "复制脱敏诊断",
+        [TextId.DiagnosticsCopied] = "已复制诊断信息。",
+        [TextId.ClipboardBusy] = "剪贴板暂不可用，请重试。",
+        [TextId.Settings] = "EdgeGrip 设置",
+        [TextId.SettingsAdmin] = "EdgeGrip 设置（管理员模式）",
+        [TextId.Language] = "界面语言",
+        [TextId.LanguageAuto] = "跟随系统",
+        [TextId.LanguageEnglish] = "English",
+        [TextId.LanguageChinese] = "简体中文",
+        [TextId.HandlesTab] = "手柄与手感",
+        [TextId.ShortcutsTab] = "快捷键与交互",
+        [TextId.ListsTab] = "应用黑白名单",
+        [TextId.Reset] = "恢复默认",
+        [TextId.SavedAutomatically] = "修改即时生效并自动保存。",
+        [TextId.Close] = "关闭",
+        [TextId.DisplayMode] = "显示模式",
+        [TextId.SmartHover] = "智能悬浮",
+        [TextId.PersistentCorners] = "常驻微光角标",
+        [TextId.SmartHoverOption] = "智能悬浮（靠近边角时淡入）",
+        [TextId.PersistentCornersOption] = "常驻微光角标（前景窗口四角微光）",
+        [TextId.OutwardHalo] = "外扩热区宽度",
+        [TextId.ExitCushion] = "防抖滞后范围",
+        [TextId.EdgeBrake] = "近边磁吸减速",
+        [TextId.EnableEdgeBrake] = "启用近边磁吸减速（快速移动时跳过）",
+        [TextId.BrakeStrength] = "近边减速强度",
+        [TextId.HandleOpacity] = "手柄不透明度",
+        [TextId.AmbientOpacity] = "常驻角标不透明度",
+        [TextId.LaunchAtStartup] = "随 Windows 启动 EdgeGrip",
+        [TextId.ResizeShortcut] = "任意处快捷键缩放",
+        [TextId.MoveShortcut] = "快捷键左键拖动移动",
+        [TextId.ModifierKey] = "触发修饰键",
+        [TextId.AltOption] = "Alt 键（推荐）",
+        [TextId.WinOption] = "Win 键",
+        [TextId.CtrlAltOption] = "Ctrl + Alt",
+        [TextId.BackButtonOption] = "鼠标侧键 1（后退键）",
+        [TextId.ForwardButtonOption] = "鼠标侧键 2（前进键）",
+        [TextId.RaiseWindow] = "使用快捷键拖动时将背景窗口置前",
+        [TextId.GuideTitle] = "操作说明与快捷键",
+        [TextId.GuideBasic] = "在可调整大小的窗口边缘或角落外侧拖动。按 {0} 暂停或恢复。拖动时按 Esc 取消。",
+        [TextId.GuidePro] = "按住键盘修饰键时，右键拖动缩放，左键拖动移动。选择鼠标侧键后，按住侧键拖动即可缩放，也可同时按住左键拖动来移动。短点击会原样回放。",
+        [TextId.GuideLite] = "EdgeGrip Pro 支持在窗口内任意位置按住 Alt + 右键拖动缩放，或按住 Alt + 左键拖动移动。",
+        [TextId.Blocklist] = "已阻止的应用",
+        [TextId.Allowlist] = "始终允许的应用",
+        [TextId.BlocklistExample] = "例如 mstsc.exe",
+        [TextId.AllowlistExample] = "例如 Discord.exe",
+        [TextId.Add] = "添加",
+        [TextId.AddForeground] = "添加前景应用",
+        [TextId.RemoveSelected] = "移除选中",
+        [TextId.NoForeground] = "未检测到其他应用窗口。请手动输入进程名（如 chrome.exe），或切换到目标窗口后使用 EdgeGrip 托盘菜单。",
+        [TextId.Pause] = "暂停 EdgeGrip",
+        [TextId.Resume] = "恢复 EdgeGrip",
+        [TextId.StatusPaused] = "已暂停",
+        [TextId.StatusActive] = "运行中",
+        [TextId.AdminSuffix] = "（管理员）",
+        [TextId.OpenSettings] = "打开设置…",
+        [TextId.CurrentAdmin] = "当前为管理员模式",
+        [TextId.RestartAdmin] = "以管理员身份重启",
+        [TextId.AutostartFailed] = "无法修改 Windows 启动设置。请检查当前账户权限后重试。",
+        [TextId.Exit] = "退出",
+        [TextId.AlreadyBlocked] = "前景应用已阻止（{0}）",
+        [TextId.BlockForeground] = "阻止前景应用（{0}）",
+        [TextId.NoAppToBlock] = "阻止前景应用（没有可用窗口）",
+        [TextId.AddedToBlocklist] = "已阻止 {0}。",
+        [TextId.ProResizeShortcut] = "任意处快捷键缩放（Pro）",
+        [TextId.ProMoveShortcut] = "快捷键移动（Pro）",
+        [TextId.FirstRunTitle] = "欢迎使用 {0}",
+        [TextId.FirstRunTip] = "在任务栏时钟旁或 ^ 隐藏图标菜单中找到 EdgeGrip。按 {0} 暂停或恢复。在窗口边缘外侧拖动即可缩放。",
+        [TextId.FirstRunTipPro] = " 按住 Alt 时，右键拖动缩放，左键拖动移动。",
+        [TextId.EditionLite] = "EdgeGrip Lite",
+        [TextId.EditionPro] = "EdgeGrip Pro",
+    }.ToFrozenDictionary();
+
+    internal static UiLanguage ResolveLanguage(UiLanguage preference, CultureInfo systemUiLanguage) =>
+        preference switch
+        {
+            UiLanguage.Chinese => UiLanguage.Chinese,
+            UiLanguage.English => UiLanguage.English,
+            _ => systemUiLanguage.TwoLetterISOLanguageName == "zh" ? UiLanguage.Chinese : UiLanguage.English
+        };
+
+    internal static FrozenDictionary<TextId, string> For(UiLanguage preference) =>
+        ResolveLanguage(preference, CultureInfo.CurrentUICulture) == UiLanguage.Chinese ? Zh : En;
+
+    internal static string EditionName(IReadOnlyDictionary<TextId, string> text, EditionMode edition) =>
+        text[edition == EditionMode.Lite ? TextId.EditionLite : TextId.EditionPro];
+
+    internal static string FirstRunTip(AppSettings settings)
+    {
+        var text = For(settings.UiLanguage);
+        string basics = string.Format(text[TextId.FirstRunTip], PauseHotkey);
+        if (!settings.SupportsModifierShortcuts || settings.ModifierKey != ModifierTrigger.Alt)
+            return basics;
+
+        return basics + text[TextId.FirstRunTipPro];
+    }
+}

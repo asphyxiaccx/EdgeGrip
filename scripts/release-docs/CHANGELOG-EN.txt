@@ -1,0 +1,14 @@
+EdgeGrip 1.0.1
+
+- Added Lite upgrade links, bilingual diagnostic copying and a multi-size Windows icon.
+- Reserved edge slowdown, persistent corners, app rules and modifier shortcuts for Pro.
+- Added a framework-dependent Lite archive for x64 .NET 10 Desktop Runtime users.
+- Improved failed-drag cleanup and mixed-DPI overlay tracking.
+
+EdgeGrip 1.0.0
+
+- First portable Windows x64 release, with separate Lite and Pro builds.
+- Expanded window resize grips, anti-jitter and edge slowdown in both builds.
+- Pro modifier shortcuts for resizing and moving from inside a window.
+- English and Simplified Chinese settings and tray menus with live switching.
+- First-run welcome, built-in shortcut guide, and SHA-256 release checksums.

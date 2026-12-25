@@ -1,0 +1,5 @@
+<Project>
+  <Target Name="VSTest" DependsOnTargets="Build" Condition="'$(UseSelfContainedTestRunner)' == 'true'">
+    <Exec Command="dotnet &quot;$(TargetPath)&quot;" />
+  </Target>
+</Project>

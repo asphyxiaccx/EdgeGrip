@@ -1,0 +1,16 @@
+EdgeGrip End User License Agreement
+Version 1.0.0
+Copyright (c) 2026 EdgeGrip Studio. All rights reserved.
+
+EdgeGrip Studio grants you a non-exclusive license to install and use the
+edition of EdgeGrip you lawfully obtained for your personal or internal
+business use. You may keep a backup copy for your own use. Except as
+allowed by applicable law or with written permission from EdgeGrip Studio,
+you may not redistribute EdgeGrip, offer copies for sale, or sublicense it.
+
+The included .NET and Windows Desktop components are governed by their own
+license terms. Those terms and third-party notices accompany this package.
+
+To the extent permitted by applicable law, EdgeGrip is provided as is.
+Nothing in this agreement limits any rights or remedies that cannot be
+excluded under applicable law.

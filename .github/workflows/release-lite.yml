@@ -1,0 +1,49 @@
+name: Build EdgeGrip Lite
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test and package Lite
+        shell: pwsh
+        run: ./scripts/package-release.ps1 -LiteOnly -IncludeFrameworkDependent
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EdgeGrip-Lite
+          path: |
+            release/EdgeGrip-Lite-*.zip
+            release/CHECKSUMS-SHA256.txt
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: EdgeGrip-Lite
+          path: release
+      - name: Publish tagged Lite archives
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = (Get-ChildItem release -File).FullName
+          gh release view $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE) {
+            gh release create $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes @files
+          } else {
+            gh release upload $env:GITHUB_REF_NAME --repo $env:GITHUB_REPOSITORY --clobber @files
+          }
+          exit $LASTEXITCODE

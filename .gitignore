@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+/release/
+/launch-kit/
+/Microsoft/
+.vs/
+TestResults/
+*.user
+*.suo

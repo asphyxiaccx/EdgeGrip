@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>EdgeGrip</AssemblyName>
+    <Version>1.0.1</Version>
+    <Authors>EdgeGrip Studio</Authors>
+    <Company>EdgeGrip Studio</Company>
+    <Product>EdgeGrip</Product>
+    <Description>Outward-expanded anti-jitter resize handles for Windows 10/11</Description>
+    <AssemblyTitle>$(Description)</AssemblyTitle>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/EdgeGrip.ico</ApplicationIcon>
+    <!-- Both app.manifest and Program.cs intentionally align on PerMonitorV2 DPI awareness -->
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(EdgeGripEdition)' == 'Lite'">
+    <DefineConstants>$(DefineConstants);EDGEGRIP_LITE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(EdgeGripEdition)' == 'Pro'">
+    <DefineConstants>$(DefineConstants);EDGEGRIP_PRO</DefineConstants>
+  </PropertyGroup>
+
+  <Target Name="ValidateEdgeGripEdition" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(EdgeGripEdition)' != '' and '$(EdgeGripEdition)' != 'Lite' and '$(EdgeGripEdition)' != 'Pro'"
+           Text="EdgeGripEdition must be Lite or Pro." />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EdgeGrip.Core\EdgeGrip.Core.csproj" />
+    <InternalsVisibleTo Include="EdgeGrip.App.Tests" />
+  </ItemGroup>
+
+</Project>

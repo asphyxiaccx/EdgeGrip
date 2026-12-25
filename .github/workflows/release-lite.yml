@@ -1,4 +1,4 @@
-name: Build EdgeGrip Lite
+name: Build and Release EdgeGrip
 on:
   workflow_dispatch:
   push:
@@ -13,13 +13,14 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Test and package Lite
+      - name: Test and package EdgeGrip
         shell: pwsh
-        run: ./scripts/package-release.ps1 -LiteOnly -IncludeFrameworkDependent
+        run: ./scripts/package-release.ps1 -IncludeFrameworkDependent
       - uses: actions/upload-artifact@v4
         with:
-          name: EdgeGrip-Lite
+          name: EdgeGrip-Release
           path: |
+            release/EdgeGrip-Pro-*.zip
             release/EdgeGrip-Lite-*.zip
             release/CHECKSUMS-SHA256.txt
           if-no-files-found: error
@@ -32,9 +33,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: EdgeGrip-Lite
+          name: EdgeGrip-Release
           path: release
-      - name: Publish tagged Lite archives
+      - name: Publish tagged archives
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
